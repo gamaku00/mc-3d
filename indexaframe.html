@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title> Minecraft chafa</title>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene background="color: #88ccee">
+      <!-- TEXTURAS LOCALES -->
+      <a-assets>
+        <img id="sky" src="stars.png">
+        <img id="grass-top" src="podzol_top.png">
+        <img id="grass-side" src="podzol_side.png">
+        <img id="dirt" src="observer_front.png">
+        <img id="stone" src="oak_planks.png">
+      </a-assets>
+
+      <!-- CIELO -->
+      <a-sky src="#sky" rotation="0 -90 0"></a-sky>
+
+      <!-- PISO DE CÉSPED -->
+      <a-plane 
+        src="#grass-top" 
+        rotation="-90 0 0" 
+        width="200" 
+        height="200" 
+        repeat="100 100">
+      </a-plane>
+
+      <!-- BLOQUE DE GRASS (con 6 caras) -->
+      <a-entity position="0 0.5 -5">
+        <!-- Top -->
+        <a-plane src="#grass-top" position="0 0.5 0" rotation="-90 0 0" width="1" height="1"></a-plane>
+        <!-- Bottom -->
+        <a-plane src="#dirt" position="0 -0.5 0" rotation="90 0 0" width="1" height="1"></a-plane>
+        <!-- Front -->
+        <a-plane src="#grass-side" position="0 0 0.5" rotation="0 0 0" width="1" height="1"></a-plane>
+        <!-- Back -->
+        <a-plane src="#grass-side" position="0 0 -0.5" rotation="0 180 0" width="1" height="1"></a-plane>
+        <!-- Left -->
+        <a-plane src="#grass-side" position="-0.5 0 0" rotation="0 90 0" width="1" height="1"></a-plane>
+        <!-- Right -->
+        <a-plane src="#grass-side" position="0.5 0 0" rotation="0 -90 0" width="1" height="1"></a-plane>
+      </a-entity>
+
+      <!-- BLOQUE DE PIEDRA -->
+      <a-box src="#stone" position="2 0.5 -5" width="1" height="1" depth="1"></a-box>
+
+      <!-- LUCES -->
+      <a-light type="ambient" color="#cccccc"></a-light>
+      <a-light type="directional" intensity="0.6" position="1 3 2"></a-light>
+
+      <!-- CÁMARA -->
+      <a-entity camera wasd-controls look-controls position="0 1.6 0">
+        <a-cursor></a-cursor>
+      </a-entity>
+      <a-entity text="value: minecraft chafa kev; color: #FAFAFA; width: 5; anchor: align"
+          position="-0.9 0.2 -3"
+          scale="1.5 1.5 1.5"></a-entity>
+    </a-scene>
+  </body>
+</html>
